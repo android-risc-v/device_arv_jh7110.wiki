@@ -24,5 +24,12 @@ Apply following change under  **bionic/**
     -                result);
              return -1;
 
- 
 
+Apply following change under  **system/core/**
+ 
+    init/init.cpp
+    @@ 566 @@ static bool HandleControlMessage(std::string_view message, const std::string& na
+        if (service == nullptr) {
+    -        LOG(ERROR) << "Control message: Could not find '" << name << "' for ctl." << message
+    -                   << " from pid: " << from_pid << " (" << process_cmdline << ")";
+            return false;
