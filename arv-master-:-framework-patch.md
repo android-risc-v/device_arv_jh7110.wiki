@@ -10,3 +10,19 @@ Apply following change under  **frameworks/base/**
     +        if (false) {
              if (DEBUG) Slog.i(LOG_TAG, "defaultPermsWereGrantedSinceBoot(" + userId + ")");
 
+
+
+### Avoid repeative logcat
+
+Apply following change under  **bionic/**
+
+    libc/bionic/system_property_set.cpp
+    @@ line 230 @@ int __system_property_set(const char* key, const char* value) {
+        if (result != PROP_SUCCESS) {
+    -        async_safe_format_log(ANDROID_LOG_WARN, "libc",
+    -                "Unable to set property \"%s\" to \"%s\": error code: 0x%x", key, value,
+    -                result);
+             return -1;
+
+ 
+
