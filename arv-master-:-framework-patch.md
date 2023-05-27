@@ -14,7 +14,7 @@ Apply following change under  **frameworks/base/**
 
 ### Avoid repeative logcat
 
-Apply following change under  **bionic/**
+Apply following changes under  **bionic/**
 
     libc/bionic/system_property_set.cpp
     @@ line 230 @@ int __system_property_set(const char* key, const char* value) {
@@ -25,7 +25,7 @@ Apply following change under  **bionic/**
              return -1;
 
 
-Apply following change under  **system/core/**
+Apply following changes under  **system/core/**
  
     init/init.cpp
     @@ line 566 @@ static bool HandleControlMessage(std::string_view message, const std::string& na
@@ -35,7 +35,7 @@ Apply following change under  **system/core/**
             return false;
 
 
-Apply following change under  **frameworks/native/**
+Apply following changes under  **frameworks/native/**
 
     cmds/servicemanager/ServiceManager.cpp
     @@ 654 @@ void ServiceManager::binderDied(const wp<IBinder>& who) {
