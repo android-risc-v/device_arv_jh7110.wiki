@@ -13,6 +13,9 @@ Apply following change under  **frameworks/base/**
 
 ### Disable Zbs
 
+Since SiFive U74 in JH7110 is missing Zbs extension, revert following commit:
+https://android.googlesource.com/platform/build/soong/+/121483bbbc3ead2442ba642aa0da18ce3fa958c1
+
 Apply following change under  **build/soong/**
 
     cc/confing/riscv64_device.go
