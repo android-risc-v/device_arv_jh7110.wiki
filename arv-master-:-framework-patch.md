@@ -11,6 +11,36 @@ Apply following change under  **frameworks/base/**
              if (DEBUG) Slog.i(LOG_TAG, "defaultPermsWereGrantedSinceBoot(" + userId + ")");
 
 
+### Disable Zbs
+
+Apply following change under  **build/soong/**
+
+    cc/confing/riscv64_device.go
+    @@ line 31
+ 		"-riscv-disable-sextw-removal=true",
+    -		"-march=rv64gc_zba_zbb_zbs",
+    +		"-march=rv64gc_zba_zbb",
+ 	}
+ 
+ 	riscv64ArchVariantCflags = map[string][]string{}
+ 
+ 	riscv64Ldflags = []string{
+ 		"-Wl,--hash-style=gnu",
+    -		"-march=rv64gc_zba_zbb_zbs",
+    +		"-march=rv64gc_zba_zbb",
+ 	}
+
+
+    services/core/java/com/android/server/policy/PermissionPolicyService.java 
+    @@ line 573 @@ public final class PermissionPolicyService extends SystemService {
+             final PermissionManagerServiceInternal permissionManagerInternal =
+                     LocalServices.getService(PermissionManagerServiceInternal.class);
+    -        if (packageManagerInternal.isPermissionUpgradeNeeded(userId)) {
+    +        if (false) {
+             if (DEBUG) Slog.i(LOG_TAG, "defaultPermsWereGrantedSinceBoot(" + userId + ")");
+
+
+
 
 ### Avoid repeative logcat
 
