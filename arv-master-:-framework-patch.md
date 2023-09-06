@@ -31,17 +31,6 @@ Apply following change under  **build/soong/**
     +		"-march=rv64gc_zba_zbb",
  	}
 
-### Revive TARGET_FLATTEN_APEX
-
-Without Flatten APEX, zygote is aborting during initialization.
-
-Revert following commit under  **build/make**
-
-https://android.googlesource.com/platform/build/+/0d500c58aaee61bd8827ed74088d89ec966c0d16
-
-    $ git revert 0d500c58aaee61bd8827ed74088d89ec966c0d16
-
-
 ### Avoid repeative logcat
 
 Apply following changes under  **bionic/**
