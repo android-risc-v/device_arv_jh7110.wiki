@@ -11,15 +11,15 @@ Apply following change under  **frameworks/base/**
              if (DEBUG) Slog.i(LOG_TAG, "defaultPermsWereGrantedSinceBoot(" + userId + ")");
 
 
-### Disable Zbs
+### Disable Zbs & Vector
 
-Since SiFive U74 in JH7110 is missing Zbs extension, 
+Since SiFive U74 in JH7110 is missing Zbs & Vector extension, 
 Apply following change under  **build/soong/**
 
     cc/confing/riscv64_device.go
     @@ line 31
  		"-riscv-disable-sextw-removal=true",
-    -		"-march=rv64gc_zba_zbb_zbs",
+    -		"-march=rv64gcv_zba_zbb_zbs",
     +		"-march=rv64gc_zba_zbb",
  	}
  
@@ -27,7 +27,7 @@ Apply following change under  **build/soong/**
  
  	riscv64Ldflags = []string{
  		"-Wl,--hash-style=gnu",
-    -		"-march=rv64gc_zba_zbb_zbs",
+    -		"-march=rv64gcv_zba_zbb_zbs",
     +		"-march=rv64gc_zba_zbb",
  	}
 
