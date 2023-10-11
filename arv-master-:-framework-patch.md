@@ -31,6 +31,15 @@ Apply following change under  **build/soong/**
     +		"-march=rv64gc_zba_zbb",
  	}
 
+### Disable Vector extension usage in ART
+
+Revert following commit under **art**
+
+https://android.googlesource.com/platform/art/+/f884ef53dfec01ece6c08f52e09ecddbdc8422b4
+
+    $ git revert f884ef53dfec01ece6c08f52e09ecddbdc8422b4
+
+
 ### Revive TARGET_FLATTEN_APEX
 
 Without Flatten APEX, zygote is aborting during initialization.
