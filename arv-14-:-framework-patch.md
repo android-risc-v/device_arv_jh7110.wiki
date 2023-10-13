@@ -40,3 +40,14 @@ Apply following changes under  **frameworks/native/**
     -                  name.c_str());
              }
           }).detach();
+
+Apply following changes under  **system/core/**
+ 
+    init/init.cpp
+    @@ line 566 @@ static bool HandleControlMessage(std::string_view message, const std::string& na
+        if (service == nullptr) {
+    -        LOG(ERROR) << "Control message: Could not find '" << name << "' for ctl." << message
+    -                   << " from pid: " << from_pid << " (" << process_cmdline << ")";
+            return false;
+
+
