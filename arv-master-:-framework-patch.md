@@ -37,7 +37,7 @@ Revert following commit under **art**
 
 https://android.googlesource.com/platform/art/+/f884ef53dfec01ece6c08f52e09ecddbdc8422b4
 
-    $ git revert f884ef53dfec01ece6c08f52e09ecddbdc8422b4
+    $ git revert <HASH>
 
 
 ### Revive TARGET_FLATTEN_APEX
