@@ -33,6 +33,11 @@ Apply following change under  **build/soong/**
 
 ### Revert Vector extension usage commits in ART
 
+Revert following commits under **bionic** in order
+
+https://android.googlesource.com/platform/bionic/+/7d13666b536f20ac0a591cbac2f17ec5a01c0478
+https://android.googlesource.com/platform/bionic/+/a4d7102cf2f924265f21095be2c231faff980321
+
 Revert following commits under **art** in order
 
 https://android.googlesource.com/platform/art/+/e39c8bad3add22e01edefe4205d405a0bdc1c7ee
