@@ -31,10 +31,18 @@ Apply following change under  **build/soong/**
     +		"-march=rv64gc_zba_zbb",
  	}
 
-### Disable Vector extension usage in ART
+### Revert Vector extension usage commits in ART
 
-Revert following commit under **art**
+Revert following commits under **art** in order
 
+https://android.googlesource.com/platform/art/+/e39c8bad3add22e01edefe4205d405a0bdc1c7ee
+https://android.googlesource.com/platform/art/+/955eacb7a56fcf97283459e67a1d90b241e8b3fd
+https://android.googlesource.com/platform/art/+/5cd9de6b3931a24a106b9ac1e9822653d92fe4a1
+https://android.googlesource.com/platform/art/+/f248454761f054985689b40a431d06f0a958e348
+https://android.googlesource.com/platform/art/+/20a7e17e229465b499c84552eb5a93c63fa0ce81
+https://android.googlesource.com/platform/art/+/a38ce01c0445fa416c8bbe06d9891d9f3349aad4
+https://android.googlesource.com/platform/art/+/b08bb5775771d669404791c6fd2b0b2deecbf714
+https://android.googlesource.com/platform/art/+/178e647cfc23649acd4340fb60ce4d0f5207a526
 https://android.googlesource.com/platform/art/+/f884ef53dfec01ece6c08f52e09ecddbdc8422b4
 
     $ git revert <HASH>
